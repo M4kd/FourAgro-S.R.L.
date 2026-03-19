@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Página Dinámica</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f4f4;
+    }
+    header {
+      background: #333;
+      color: white;
+      padding: 1rem;
+      text-align: center;
+    }
+    .container {
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      padding: 15px;
+      margin: 10px 0;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    button {
+      padding: 10px 15px;
+      border: none;
+      background: #007BFF;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Página Web Dinámica</h1>
+</header>
+
+<div class="container">
+  <h2>Agregar elementos dinámicamente</h2>
+  <input type="text" id="inputTexto" placeholder="Escribe algo">
+  <button onclick="agregarElemento()">Agregar</button>
+
+  <div id="lista"></div>
+</div>
+
+<script>
+  function agregarElemento() {
+    const texto = document.getElementById('inputTexto').value;
+
+    if (texto.trim() === '') return;
+
+    const contenedor = document.getElementById('lista');
+
+    const nuevoElemento = document.createElement('div');
+    nuevoElemento.className = 'card';
+
+    const contenido = document.createElement('p');
+    contenido.textContent = texto;
+
+    const botonEliminar = document.createElement('button');
+    botonEliminar.textContent = 'Eliminar';
+    botonEliminar.onclick = function() {
+      contenedor.removeChild(nuevoElemento);
+    };
+
+    nuevoElemento.appendChild(contenido);
+    nuevoElemento.appendChild(botonEliminar);
+
+    contenedor.appendChild(nuevoElemento);
+
+    document.getElementById('inputTexto').value = '';
+  }
+</script>
+
+</body>
+</html>
